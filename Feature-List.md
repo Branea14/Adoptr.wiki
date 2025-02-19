@@ -25,8 +25,7 @@
 - User authentication and authorization
 - Proximity component
 
-BONUS
-## Organization
+## BONUS: Organization
 - View all organization (User/Organization)
 - Create new organization (Organization)
 - Update existing organization (Organization)
