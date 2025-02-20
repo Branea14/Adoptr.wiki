@@ -254,7 +254,7 @@ Creates a new user, logs them in, and returns user data.
 ```
 
 
-## **Pets**
+## **PETS**
 
 ### **Get all Pets created by the Current User**
 
