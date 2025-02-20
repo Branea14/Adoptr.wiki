@@ -32,12 +32,12 @@ So that I can find a pet that suits my lifestyle and is available for adoption n
 
 * A proximity component is used for filtering pets based on location.
 
-BONUS: Organizations can be managed by users with specific roles:
+**BONUS:** Organizations can be managed by users with specific roles:
 
-View all organizations
+* View all organizations
 
-Create new organizations
+* Create new organizations
 
-Update existing organizations
+* Update existing organizations
 
-Delete organizations
+* Delete organizations
