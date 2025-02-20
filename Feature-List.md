@@ -7,6 +7,7 @@
 ## Matches/Friend Requests 
 - View matched pets 
 - Add pets to matches 
+- Resend friend request (update)
 - Remove pets from matches 
 
 ## Reviews
