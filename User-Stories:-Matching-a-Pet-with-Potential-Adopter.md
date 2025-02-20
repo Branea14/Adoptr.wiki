@@ -8,9 +8,7 @@ So that I can find a pet that suits my lifestyle and is available for adoption n
 
 * Users can browse adoptable pets with filtering options (e.g., species, breed, age, size, adoption status, proximity).
 
-* Users can view all pets, create new pet listings, update existing pet listings, and delete pet listings.
-
-* The system automatically suggests pets based on the user's location using Geohashing for filtering and Haversine for sorting.
+_* Users can view all pets, create new pet listings, update existing pet listings, and delete pet listings._
 
 * Users can swipe right to express interest in a pet and swipe left to skip.
 
