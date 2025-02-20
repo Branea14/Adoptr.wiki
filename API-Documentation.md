@@ -252,3 +252,368 @@ Creates a new user, logs them in, and returns user data.
     }
 }
 ```
+
+
+## **Pets**
+
+### **Get all Pets created by the Current User**
+
+Returns all the pets created by the current user.
+
+
+
+* Require Authentication: true
+* Request
+    * Method: GET
+    * Route path: /api/pets/current
+    * Body: none
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+```
+{
+  "Pets": [
+    {
+    "id": 1,
+    "name": "Buddy",
+    "sellerId": 1,
+    "description": "A friendly golden retriever looking for a loving home.",
+    "breed": "Golden Retriever",
+    "geohash": "abcd1234",
+    "latitude": 38.8951,
+    "longitude": -77.0364,
+    "age": "young",
+    "sex": "male",
+    "size": "large",
+    "household": {},
+    "vaccinated": true,
+    "color": "golden",
+    "careAndBehavior": {},
+    "ownerSurrender": false,
+    "daysOnAdoptr": 15,
+    "adoptionStatus": "Available",
+    "loveLanguage": "play",
+    "lifestyle": "active",
+    "createdAt": "2024-01-01T12:00:00Z",
+    "updatedAt": "2024-01-01T12:00:00Z",
+    "previewImage": "image url"
+    }
+  ]
+}
+```
+
+### **Get details of a Pet by id**
+
+Returns the details of a pet specified by its id.
+
+
+
+* Require Authentication: false
+* Request
+    * Method: GET
+    * Route path: /api/pets/:id
+    * Body: none
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+
+```
+{
+    "id": 1,
+    "name": "Buddy",
+    "sellerId": 1,
+    "description": "A friendly golden retriever looking for a loving home.",
+    "breed": "Golden Retriever",
+    "geohash": "abcd1234",
+    "latitude": 38.8951,
+    "longitude": -77.0364,
+    "age": "young",
+    "sex": "male",
+    "size": "large",
+    "household": {},
+    "vaccinated": true,
+    "color": "golden",
+    "careAndBehavior": {},
+    "ownerSurrender": false,
+    "daysOnAdoptr": 15,
+    "adoptionStatus": "Available",
+    "loveLanguage": "play",
+    "lifestyle": "active",
+    "createdAt": "2024-01-01T12:00:00Z",
+    "updatedAt": "2024-01-01T12:00:00Z",
+    "PetImages": [
+      {
+        "id": 1,
+        "url": "image url",
+        "preview": true
+      },
+      {
+        "id": 2,
+        "url": "image url",
+        "preview": false
+      }
+    ],
+}
+```
+
+* Error response: Couldn't find a Pet with the specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+
+```
+{
+  "message": "Pet couldn't be found"
+}
+```
+
+### **Create a Pet Listing**
+
+Creates and returns a new pet listing.
+
+* Require Authentication: true
+* Request
+    * Method: POST
+    * Route path: /api/pets
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+
+```
+{
+  "name": "Buddy",
+  "description": "A friendly golden retriever looking for a loving home.",
+  "breed": "Golden Retriever",
+  "geohash": "abcd5678",
+  "latitude": 40.7128,
+  "longitude": -74.0060,
+  "age": "young",
+  "sex": "male",
+  "size": "large",
+  "household": {},
+  "vaccinated": true,
+  "color": "golden",
+  "careAndBehavior": {},
+  "ownerSurrender": false,
+  "adoptionStatus": "Available",
+  "loveLanguage": "play",
+  "lifestyle": "active"
+}
+```
+    
+* Successful Response
+    * Status Code: 201
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+ 
+```
+{
+  "id": 1,
+  "sellerId": 1,
+  "name": "Buddy",
+  "description": "A friendly golden retriever looking for a loving home.",
+  "breed": "Golden Retriever",
+  "geohash": "abcd5678",
+  "latitude": 40.7128,
+  "longitude": -74.0060,
+  "createdAt": "2024-01-01T12:00:00Z",
+  "updatedAt": "2024-01-01T12:00:00Z"
+}
+```
+
+    
+* Error Response: Body validation errors
+    * Status Code: 400
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+ 
+```
+{
+  "message": "Bad Request",
+  "errors": {
+    "name": "Name is required",
+    "description": "Description is required",
+    "age": "Invalid age value",
+    "size": "Invalid size value",
+    "adoptionStatus": "Invalid adoption status"
+  }
+}
+```
+
+### **Add an Image to a Pet Listing**
+
+Create and return a new image for a pet listing specified by id.
+
+* Require Authentication: true
+* Require proper authorization: Pet must belong to the current user
+* Request
+    * Method: POST
+    * Route path: /api/pets/:id/petImages
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+
+```
+{
+  "url": "image url",
+  "preview": true
+}
+```
+
+* Successful Response
+    * Status Code: 201
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+
+```
+{
+  "id": 1,
+  "url": "image url",
+  "preview": true
+}
+```
+
+* Error response: Couldn't find a Pet with the specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+ 
+```
+{
+  "message": "Pet couldn't be found"
+}
+```
+
+
+
+* Error response: Cannot add any more images because there is a maximum of 5 images per resource
+    * Status Code: 403
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+
+```
+{
+  "message": "Maximum number of images for this resource was reached"
+}
+```
+
+
+### **Edit a Pet Listing**
+
+Updates and returns an existing pet listing.
+
+* Require Authentication: true
+* Require proper authorization: Pet must belong to the current user
+* Request
+    * Method: PUT
+    * Route path: /api/pets/:id
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+
+```
+{
+  "name": "Updated Buddy",
+  "description": "An updated description of Buddy.",
+  "age": "adult",
+  "size": "large",
+  "adoptionStatus": "Pending Adoption"
+}
+```
+
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+
+```
+{
+  "id": 1,
+  "name": "Updated Buddy",
+  "description": "An updated description of Buddy.",
+  "age": "adult",
+  "size": "large",
+  "adoptionStatus": "Pending Adoption",
+  "updatedAt": "2024-01-02T12:00:00Z"
+    }
+```
+    
+* Error Response: Body validation errors
+    * Status Code: 400
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+ 
+```
+{
+  "message": "Bad Request", 
+  "errors": {
+    "name": "Name must be less than 50 characters",
+    "description": "Description is required",
+    "age": "Invalid age value",
+    "size": "Invalid size value",
+    "adoptionStatus": "Invalid adoption status"
+  }
+}
+```
+
+
+* Error response: Couldn't find a Pet with the specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+```
+{
+  "message": "Pet couldn't be found"
+}
+
+```
+
+
+### **Delete a Pet Listing**
+
+Deletes an existing pet listing.
+
+* Require Authentication: true
+* Require proper authorization: Pet must belong to the current user
+* Request
+    * Method: DELETE
+    * Route path: /api/pets/:id
+    * Body: none
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+
+```
+{
+  "message": "Successfully deleted"
+}
+```
+
+* Error response: Couldn't find a Pet with the specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+
+```
+{
+  "message": "Pet couldn't be found"
+}
+```
+
+
