@@ -848,3 +848,382 @@ Updates and return an existing match
 }
 
 ```
+
+### **Delete a Match**
+
+Deletes an existing match.
+
+* Require Authentication: true
+* Require proper authorization: Match must belong to the current user
+* Request
+    * Method: DELETE
+    * Route path: /api/matches/:id
+    * Body: none
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+
+```
+{
+  "message": "Successfully deleted"
+}
+```
+
+* Error response: Couldn't find a Match with the specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+
+```
+{
+  "message": "Match couldn't be found"
+}
+```
+
+
+
+## **REVIEWS**
+
+
+### **Get all Reviews of the Current User**
+
+Returns all the reviews written by the current user.
+
+
+
+* Require Authentication: true
+* Request
+    * Method: GET
+    * Route path: /api/reviews/current
+    * Body: none
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+  "Reviews": [
+    {
+      "id": 1,
+      "petId": 1,
+      "reviewerId": 1,
+      "review": "Great match process!",
+      "stars": 5,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36" ,
+    }
+  ]
+}
+```
+
+
+
+### **Get all Reviews of Pet Owner**
+
+Returns all the reviews that belong to a pet owner specified by id.
+
+
+
+* Require Authentication: false
+* Request
+    * Method: GET
+    * Route path: /api/reviews/owners/:ownerId
+    * Body: none
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+  "Reviews": [
+    {
+      "id": 1,
+      "petId": 1,
+      "reviewerId": 1,
+      "review": "Awesome product! Will buy again!",
+      "stars": 5,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36" ,
+      "User": {
+        "id": 1,
+        "firstName": "John",
+        "lastName": "Smith"
+      },
+    }
+  ]
+}
+```
+
+
+
+* Error response: Couldn't find a Owner with the specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+  "message": "Owner couldn't be found"
+}
+```
+
+
+
+### **Create a Review for a Pet Owner**
+
+Create and return a new review for a pet.
+
+
+
+* Require Authentication: true
+* Request
+    * Method: POST
+    * Route path: /api/reviews/owners/:ownerId
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+  "review": "Awesome experience!",
+  "stars": 5,
+}
+```
+
+
+
+* Successful Response
+    * Status Code: 201
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+  "id": 1,
+  "petId": 1,
+  "reviewerId": 1,
+  "review": "Awesome product! Will buy again!",
+  "stars": 5
+}
+```
+
+
+
+* Error Response: Body validation errors
+    * Status Code: 400
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+  "message": "Bad Request", 
+  "errors": {
+    "review": "Review text is required",
+    "stars": "Stars must be an integer from 1 to 5",
+  }
+}
+```
+
+
+
+* Error response: Couldn't find an Owner with the specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+  "message": "Owner couldn't be found"
+}
+```
+
+
+
+* Error response: Review from the current user already exists for the Pet and Pet Owner
+    * Status Code: 500
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+  "message": "User already has a review for this Pet Owner with the same Pet"
+}
+```
+
+
+### **Edit a Review**
+
+Update and return an existing review.
+
+
+
+* Require Authentication: true
+* Require proper authorization: Review must belong to the current user
+* Request
+    * Method: PATCH
+    * Route path: /api/reviews/:id
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+  "review": "Updated review text!",
+  "stars": 5,
+}
+```
+
+
+
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+  "id": 1,
+  "petId": 1,
+  "reviewerId": 1,
+  "review": "Awesome product! Will buy again!",
+  "stars": 5,
+  "createdAt": "2021-11-19 20:39:36",
+  "updatedAt": "2021-11-20 10:06:40"
+}
+```
+
+
+
+    
+* Error Response: Body validation errors
+    * Status Code: 400
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+  "message": "Bad Request", 
+  "errors": {
+    "review": "Review text is required",
+    "stars": "Stars must be an integer from 1 to 5",
+  }
+}
+```
+
+
+
+* Error response: Couldn't find a Review with the specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+  "message": "Review couldn't be found"
+}
+```
+
+
+
+### **Delete a Review**
+
+Delete an existing review.
+
+
+
+* Require Authentication: true
+* Require proper authorization: Review must belong to the current user
+* Request
+    * Method: DELETE
+    * Route path: /api/reviews/:id
+    * Body: none
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+  "message": "Successfully deleted"
+}
+
+```
+
+
+
+* Error response: Couldn't find a Review with the specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+  "message": "Review couldn't be found"
+}
+```
+
+
+
+## **PET IMAGES**
+
+
+### **Delete a Pet Image**
+
+Delete an existing image for a Pet Listing.
+
+
+
+* Require Authentication: true
+* Require proper authorization: Pet listing must belong to the current user
+* Request
+    * Method: DELETE
+    * Route path: /api/pets/:petId/:imageId
+    * Body: none
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+  "message": "Successfully deleted"
+}
+
+```
+
+
+
+     
+* Error response: Couldn't find a Pet Image with the specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+  "message": "Pet Image couldn't be found"
+}
+```
+
+
+
+    
