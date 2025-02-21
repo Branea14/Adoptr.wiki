@@ -19,11 +19,11 @@
 - Update existing review 
 - Delete review 
 
-## Live Chatting/Chatrooms
+## Chat History
 - View all messages 
-- Create message 
-- Update message
-- Delete messages 
+- Store (CREATE) a message for logging purposes
+- Update message status to 'READ'
+- Delete chat history between two users
 
 ## Technical Requirements
 - User authentication and authorization
