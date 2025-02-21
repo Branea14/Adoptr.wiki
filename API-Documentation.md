@@ -377,6 +377,7 @@ Returns the details of a pet specified by its id.
 Creates and returns a new pet listing.
 
 * Require Authentication: true
+* Require proper authorization: Pet must belong to the current user
 * Request
     * Method: POST
     * Route path: /api/pets
@@ -446,6 +447,20 @@ Creates and returns a new pet listing.
   }
 }
 ```
+
+* Error Response: Unauthorized User
+    * Requires the current user to be the pet's owner
+    * Status Code: 403
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+ 
+```
+{
+  "message": "Forbidden"
+}
+```
+
 
 ### **Add an Image to a Pet Listing**
 
@@ -581,6 +596,19 @@ Updates and returns an existing pet listing.
 
 ```
 
+* Error Response: Unauthorized User
+    * Requires the current user to be the pet's owner
+    * Status Code: 403
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+ 
+```
+{
+  "message": "Forbidden"
+}
+```
+
 
 ### **Delete a Pet Listing**
 
@@ -616,4 +644,207 @@ Deletes an existing pet listing.
 }
 ```
 
+* Error Response: Unauthorized User
+    * Requires the current user to be the pet's owner
+    * Status Code: 403
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+ 
+```
+{
+  "message": "Forbidden"
+}
+```
+### **Update a Pet's Adoption Status**
 
+Allows the pet's owners to manually update its adoption status
+* Require Authentication: true
+* Require proper authorization: Pet must belong to the current user
+* Request
+    * Method: PUT
+    * Route path: /api/pets/:id/adoptionStatus
+    * Body: none
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+
+```
+{
+  "id": 1,
+  "adoptionStatus": "Pending Adoption",
+  "updatedAt": "2024-01-02T12:00:00Z"}
+```
+* Error Response: Unauthorized User
+    * Requires the current user to be the pet's owner
+    * Status Code: 403
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+ 
+```
+{
+  "message": "Forbidden"
+}
+```
+
+* Error response: Couldn't find a Pet with the specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+
+```
+{
+  "message": "Pet couldn't be found"
+}
+```
+
+## **MATCHES**
+
+### **Get all Approved Matches**
+
+Returns all the approved matches of the current user.
+
+
+
+* Require Authentication: true
+* Request
+    * Method: GET
+    * Route path: /api/matches/approved
+    * Body: none
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+```
+{
+  "Matches": [
+    {
+    "id": 1,
+    "userId1": 1,
+    "userId2": 5,
+    "petId": 5,
+    "status": "APPROVED",
+    "createdAt": "2024-01-01T12:00:00Z",
+    "updatedAt": "2024-01-01T12:00:00Z",
+    }
+  ]
+}
+```
+
+### **Creating a Match**
+
+Creates a match with another user, setting status to REQUESTED.
+
+
+
+* Require Authentication: true
+* Request
+    * Method: POST
+    * Route path: /api/matches
+    * Body: 
+```
+{
+  "userId2": 5,
+  "petId": 6
+}
+```
+* Successful Response
+    * Status Code: 201
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+```
+{
+    "id": 1,
+    "userId1": 1,
+    "userId2": 5,
+    "petId": 5,
+    "status": "APPROVED",
+    "createdAt": "2024-01-01T12:00:00Z",
+    "updatedAt": "2024-01-01T12:00:00Z",
+}
+```
+* Error response: Body validation errors
+    * Status Code: 400
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+
+```
+{
+    "message": "Bad Request",
+    "errors": {
+        "userId2": "User Id 2 is required",
+        "petId": "Pet Id is required",
+    }
+}
+```
+
+### **Edit a Match**
+
+Updates and return an existing match
+
+* Require Authentication: true
+* Require proper authorization: Match must belong to the current user
+* Request
+    * Method: PATCH
+    * Route path: /api/matches/:id
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+
+```
+{
+  "status": "REQUESTED",
+}
+```
+
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+
+```
+{
+  "id": 1,
+  "userID1": 1,
+  "userId2": 5",
+  "petId": 6,
+  "status": "REQUESTED",
+  "updatedAt": "2024-01-02T12:00:00Z"
+    }
+```
+    
+* Error Response: Body validation errors
+    * Status Code: 400
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+ 
+```
+{
+  "message": "Bad Request", 
+  "errors": {
+    "status": "Status is required",
+  }
+}
+```
+
+
+* Error response: Couldn't find a Match with the specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+```
+{
+  "message": "Match couldn't be found"
+}
+
+```
