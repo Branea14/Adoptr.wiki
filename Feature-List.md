@@ -1,5 +1,5 @@
 ## Pets
-- View all pets 
+- View pet details 
 - Create new pet listing 
 - Update existing pet listing 
 - Delete pet listing 
