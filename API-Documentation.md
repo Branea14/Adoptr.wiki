@@ -1226,6 +1226,37 @@ Body:
 
 ## **CHAT HISTORY**
 
+### **Get All Conversations**
+
+Retrieves a list of all conversations involving current user
+
+* Require Authentication: true
+* Request
+    * Method: GET
+    * Route path: /api/chats/conversations
+    * Body: none
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+```
+{
+  "conversations": [
+    {
+      "receiverId": 2,
+      "latestMessage": "Hey, I'm interested in adopting!",
+      "updatedAt": "2024-02-20T12:01:00Z"
+    },
+    {
+      "receiverId": 3,
+      "latestMessage": "Thanks for the update!",
+      "updatedAt": "2024-02-19T15:30:00Z"
+    }
+  ]
+}
+```
+
 ### **Get Chat History Between Two Users**
 
 Retrieves conversation history between two users for a specified pet
