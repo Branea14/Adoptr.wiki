@@ -1224,6 +1224,130 @@ Body:
 }
 ```
 
+## **CHAT HISTORY**
+
+### **Get Chat History Between Two Users**
+
+Retrieves conversation history between two users for a specified pet
 
 
+* Require Authentication: true
+* Request
+    * Method: GET
+    * Route path: /api/chats/:receiverId
+    * Query Params: ?petId=<petId> (filters out chats for specified pet)
+    * Body: none
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+```
+{
+  "chats": [
+    {
+      "id": 1,
+      "senderId": 1,
+      "receiverId": 2,
+      "petId": 6,
+      "content": "Hey, I'm interested in adopting!",
+      "status": "READ",
+      "createdAt": "2024-02-20T12:00:00Z",
+      "updatedAt": "2024-02-20T12:01:00Z"
+    }
+  ]
+}
+```
+
+### **Store a Message (Logging Purposes)**
+
+Stores a chat message in database
+
+* Require Authentication: true
+* Request
+    * Method: POST
+    * Route path: /api/chats/log
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+```
+{
+      "senderId": 1,
+      "receiverId": 2,
+      "petId": 6,
+      "content": "Hey, I'm interested in adopting!",
+      "status": "SENT",
+}
+```
+
+
+
+* Successful Response
+    * Status Code: 201
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+```
+{
+      "id": 1,
+      "senderId": 1,
+      "receiverId": 2,
+      "petId": 6,
+      "content": "Hey, I'm interested in adopting!",
+      "status": "READ",
+      "createdAt": "2024-02-20T12:00:00Z",
+      "updatedAt": "2024-02-20T12:01:00Z"
+}
+```
+
+### **Mark Messages as Read**
+
+Updates the status of message from SENT or DELIVERED to READ when a user views the chat. 
+
+* Require Authentication: true
+* Request
+    * Method: PATCH
+    * Route path: /api/chats/:id/read
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+```
+{
+      "status": "READ"
+}
+```
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+```
+{
+      "id": 1,
+      "status": "READ",
+      "updatedAt": "2024-02-20T12:01:00Z"
+}
+```
+
+### **Delete Chat History**
+
+Deletes a conversation between two users.
+
+* Require Authentication: true
+* Require proper authorization: Chat must belong to the current user
+* Request
+    * Method: DELETE
+    * Route path: /api/chats/conversations/:receiverId
+    * Body: none
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+
+```
+{
+  "message": "Successfully deleted"
+}
+```
     
