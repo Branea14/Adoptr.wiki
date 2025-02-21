@@ -1,4 +1,5 @@
-```{
+```
+const mockReduxStore = {
   session: {
     user: { 
         id: 1,
@@ -20,6 +21,7 @@
         longitude: 13.445
     } 
   },
+
   pets: {
     allPets: { 
         1: { petData }, 
@@ -59,6 +61,7 @@
         }
     }
   },
+
   matches: {
     approvedMatches: {
         1: { 
@@ -83,6 +86,7 @@
         },
     }
   },
+
   reviews: {
     userReviews: {
         3: { reviewData } }
