@@ -1,5 +1,6 @@
 ```
 const mockReduxStore = {
+
   session: {
     user: { 
         id: 1,
