@@ -88,10 +88,25 @@ const mockReduxStore = {
   },
 
   reviews: {
-    userReviews: {
-        3: { reviewData } }
-    ownerReviews: {}, // { [reviewId]: { reviewData } } - Reviews for a specific owner
+    userReviews: { //reviews the current user has left for others
+        1: { 
+            id: 1, 
+            petId: 9,
+            reviewerId: 1, 
+            review: 'very responsive! love my new pup!',
+            stars: 5
+        } 
+    },
+    ownerReviews: { //reviews of the current user
+        1: { 
+            id: 1, 
+            petId: 1,
+            reviewerId: 10, 
+            review: 'love my new puppy!',
+            stars: 5
+        }  
   },
+
   chat: {
     conversations: {}, // { [receiverId]: { latestMessage, updatedAt } }
     messages: {} // { [messageId]: { messageData } } - Chat history between users
