@@ -1,20 +1,95 @@
-{
+```{
   session: {
-    user: null | { id, firstName, lastName, username, email, ... } // Stores the authenticated user
+    user: { 
+        id: 1,
+        firstName: John, 
+        lastName: Smith, 
+        username: JohnLovesDogs, 
+        email: john.smith@io.com,
+        household: {kids: false, otherPets: dogsOnly},
+        petExperience: current,
+        yard: true,
+        idealAge: young, 
+        idealSex: noPreference,
+        idealSize: noPreference, 
+        lifestyle: active,
+        careAndBehavior: houseTrained,
+        idealBreed: null,
+        geohash: '', 
+        latitude: 12.344
+        longitude: 13.445
+    } 
   },
   pets: {
-    allPets: {}, // { [petId]: { petData } } - Stores all pets
-    userPets: {}, // { [petId]: { petData } } - Pets created by the current user
-    selectedPet: null // Stores details of a selected pet
+    allPets: { 
+        1: { petData }, 
+        2: { petData }...
+    },
+    userPets: {
+        1: { petData }, 
+        2: { petData }, 
+    }, 
+    selectedPet: {
+        2: {
+            id: 2,
+            name: "Milo",
+            sellerId: 2,
+            description: "An adorable pup looking for a new home.",
+            breed: "Beagle",
+            geohash: "efgh5678",
+            latitude: 40.7128,
+            longitude: -74.0060,
+            age: "puppy",
+            sex: "female",
+            size: "small",
+            household: { kids: false, otherPets: "none" },
+            vaccinated: false,
+            color: "brown",
+            careAndBehavior: { houseTrained: false },
+            ownerSurrender: true,
+            daysOnAdoptr: 5,
+            adoptionStatus: "Pending Adoption",
+            loveLanguage: "treats",
+            lifestyle: "laidback",
+            createdAt: "2024-02-01T10:00:00Z",
+            updatedAt: "2024-02-02T10:00:00Z",
+            PetImages: [
+                { id: 3, url: "image-url-3", preview: true }
+            ]
+        }
+    }
   },
   matches: {
-    approvedMatches: {}, // { [matchId]: { matchData } }
+    approvedMatches: {
+        1: { 
+            id: 1,
+            userId1: 1, // The user who initiated the match
+            userId2: 5, // The other user involved in the match
+            petId: 6,
+            status: "APPROVED",
+            createdAt: "2024-01-01T12:00:00Z",
+            updatedAt: "2024-01-01T12:00:00Z"
+        },
+    },
+    requestedMatches: {
+        2: { 
+            id: 2,
+            userId1: 1, // The user who initiated the match
+            userId2: 6, // The other user involved in the match
+            petId: 8,
+            status: "REQUESTED",
+            createdAt: "2024-01-01T12:00:00Z",
+            updatedAt: "2024-01-01T12:00:00Z"
+        },
+    }
   },
   reviews: {
-    userReviews: {}, // { [reviewId]: { reviewData } }
+    userReviews: {
+        3: { reviewData } }
     ownerReviews: {}, // { [reviewId]: { reviewData } } - Reviews for a specific owner
   },
   chat: {
     conversations: {}, // { [receiverId]: { latestMessage, updatedAt } }
     messages: {} // { [messageId]: { messageData } } - Chat history between users
-  },
+  }
+```
