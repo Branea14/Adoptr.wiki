@@ -462,65 +462,6 @@ Creates and returns a new pet listing.
 ```
 
 
-### **Add an Image to a Pet Listing**
-
-Create and return a new image for a pet listing specified by id.
-
-* Require Authentication: true
-* Require proper authorization: Pet must belong to the current user
-* Request
-    * Method: POST
-    * Route path: /api/pets/:id/petImages
-    * Headers:
-        * Content-Type: application/json
-    * Body:
-
-```
-{
-  "url": "image url",
-  "preview": true
-}
-```
-
-* Successful Response
-    * Status Code: 201
-    * Headers:
-        * Content-Type: application/json
-    * Body:
-
-```
-{
-  "id": 1,
-  "url": "image url",
-  "preview": true
-}
-```
-
-* Error response: Couldn't find a Pet with the specified id
-    * Status Code: 404
-    * Headers:
-        * Content-Type: application/json
-    * Body:
- 
-```
-{
-  "message": "Pet couldn't be found"
-}
-```
-
-
-
-* Error response: Cannot add any more images because there is a maximum of 5 images per resource
-    * Status Code: 403
-    * Headers:
-        * Content-Type: application/json
-    * Body:
-
-```
-{
-  "message": "Maximum number of images for this resource was reached"
-}
-```
 
 
 ### **Edit a Pet Listing**
@@ -1182,6 +1123,65 @@ Body:
 
 
 ## **PET IMAGES**
+### **Add an Image to a Pet Listing**
+
+Create and return a new image for a pet listing specified by id.
+
+* Require Authentication: true
+* Require proper authorization: Pet must belong to the current user
+* Request
+    * Method: POST
+    * Route path: /api/pets/:id/petImages
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+
+```
+{
+  "url": "image url",
+  "preview": true
+}
+```
+
+* Successful Response
+    * Status Code: 201
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+
+```
+{
+  "id": 1,
+  "url": "image url",
+  "preview": true
+}
+```
+
+* Error response: Couldn't find a Pet with the specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+ 
+```
+{
+  "message": "Pet couldn't be found"
+}
+```
+
+
+
+* Error response: Cannot add any more images because there is a maximum of 5 images per resource
+    * Status Code: 403
+    * Headers:
+        * Content-Type: application/json
+    * Body:
+
+```
+{
+  "message": "Maximum number of images for this resource was reached"
+}
+```
 
 
 ### **Delete a Pet Image**
