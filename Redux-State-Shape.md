@@ -32,33 +32,31 @@ const mockReduxStore = {
         2: { petData }, 
     }, 
     selectedPet: {
-        2: {
-            id: 2,
-            name: "Milo",
-            sellerId: 2,
-            description: "An adorable pup looking for a new home.",
-            breed: "Beagle",
-            geohash: "efgh5678",
-            latitude: 40.7128,
-            longitude: -74.0060,
-            age: "puppy",
-            sex: "female",
-            size: "small",
-            household: { kids: false, otherPets: "none" },
-            vaccinated: false,
-            color: "brown",
-            careAndBehavior: { houseTrained: false },
-            ownerSurrender: true,
-            daysOnAdoptr: 5,
-            adoptionStatus: "Pending Adoption",
-            loveLanguage: "treats",
-            lifestyle: "laidback",
-            createdAt: "2024-02-01T10:00:00Z",
-            updatedAt: "2024-02-02T10:00:00Z",
-            PetImages: [
-                { id: 3, url: "image-url-3", preview: true }
-            ]
-        }
+        id: 2,
+        name: "Milo",
+        sellerId: 2,
+        description: "An adorable pup looking for a new home.",
+        breed: "Beagle",
+        geohash: "efgh5678",
+        latitude: 40.7128,
+        longitude: -74.0060,
+        age: "puppy",
+        sex: "female",
+        size: "small",
+        household: { kids: false, otherPets: "none" },
+        vaccinated: false,
+        color: "brown",
+        careAndBehavior: { houseTrained: false },
+        ownerSurrender: true,
+        daysOnAdoptr: 5,
+        adoptionStatus: "Pending Adoption",
+        loveLanguage: "treats",
+        lifestyle: "laidback",
+        createdAt: "2024-02-01T10:00:00Z",
+        updatedAt: "2024-02-02T10:00:00Z",
+        PetImages: [
+            { id: 3, url: "image-url-3", preview: true }
+        ]
     }
   },
 
@@ -88,7 +86,7 @@ const mockReduxStore = {
   },
 
   reviews: {
-    userReviews: { //reviews the current user has left for others
+    userReviews: { //reviews the current user wrote
         1: { 
             id: 1, 
             petId: 9,
@@ -105,10 +103,35 @@ const mockReduxStore = {
             review: 'love my new puppy!',
             stars: 5
         }  
+    }
   },
 
   chat: {
-    conversations: {}, // { [receiverId]: { latestMessage, updatedAt } }
-    messages: {} // { [messageId]: { messageData } } - Chat history between users
+    conversations: {
+        2: {
+            receiverId: 2,
+            latestMessage: "Hey, I'm interested in adopting!",
+            updatedAt: "2024-02-20T12:01:00Z" 
+        },
+        3: {
+            receiverId: 3,
+            latestMessage: "Thanks for the update!",
+            updatedAt: "2024-02-19T15:30:00Z"
+        }
+    },
+    messages: { //chat history between users
+        1: { 
+            id: 1,
+            senderId: 1,
+            receiverId: 2,
+            petId: 6,
+            content: "Hey, I'm interested in adopting!",
+            status: "READ",
+            createdAt: "2024-02-20T12:00:00Z",
+            updatedAt: "2024-02-20T12:01:00Z"
+        }
+    }
   }
+
+}
 ```
