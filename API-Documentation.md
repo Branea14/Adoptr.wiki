@@ -313,7 +313,7 @@ Returns the details of a pet specified by its id.
 * Require Authentication: false
 * Request
     * Method: GET
-    * Route path: /api/pets/:id
+    * Route path: /api/pets/:id?nearby=true
     * Body: none
 * Successful Response
     * Status Code: 200
