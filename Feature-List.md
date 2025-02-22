@@ -8,7 +8,6 @@
 * View matched pets 
 * Add pets to matches 
 * Update a match
-    * Re-requesting a rejected match
     * Approving a match: If pet owner accepts a match request, status updates to APPROVED
     * Rejecting a match: If pet owner rejects a match request, status updates to REJECTED
 * Remove pets from matches 
