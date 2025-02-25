@@ -81,7 +81,9 @@ Returns information about the currently logged user.
  
 ```
 {
-  "user": null
+    "errors": {
+        "message": "Unauthorized"
+    }
 }
 ```
 
