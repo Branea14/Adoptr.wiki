@@ -14,7 +14,7 @@ Login Page
 ![image](https://github.com/user-attachments/assets/80827a1b-e51e-4622-9956-0cecfa7fdf94)
 
 ## Preview Messages
-![image](https://github.com/user-attachments/assets/b0798025-deb5-490e-9354-9a72cf66d612)
+![image](https://github.com/user-attachments/assets/13f1271c-a30d-4049-9a53-1b1e46869570)
 
 ## User Profile
 ![image](https://github.com/user-attachments/assets/5aff6118-ed49-4b2d-88d6-171d529a19de)
