@@ -40,7 +40,7 @@ Returns information about the currently logged user.
 * Require Authentication: true
 * Request
     * Method: GET
-    * Route path: /api/current
+    * Route path: /api/users/:userId
     * Body: none
 * Successful Response (Logged-In User)
     * Status Code: 200
